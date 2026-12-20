@@ -1,34 +1,22 @@
-# LyricBatch
+# LyricBatch 3.1.2
 
-**Fill in missing synced lyrics across your MP3 library, right on your Windows PC.**
+Generate synced lyrics for English MP3s on Windows. LyricBatch isolates vocals with CPU Demucs and runs Whisper through Vulkan, so AMD Radeon users can transcribe locally without CUDA. Your music stays on your PC.
 
-LyricBatch scans folders for English-language tracks that lack a matching `.lrc` file. It isolates vocals with Demucs, transcribes them with [whisper.cpp](https://github.com/ggml-org/whisper.cpp), and saves timed lyrics alongside each song. Open `song.mp3` in an LRC-compatible player such as AIMP to follow along with `song.lrc`.
+## Portable Windows x64 build
 
-Existing lyrics are skipped and MP3s stay untouched. Each result is saved as it finishes, so you can stop and resume a large collection. Review mode writes a separate `.review.lrc` file for checking timing and wording.
+1. The portable ZIP will appear under [Releases](https://github.com/johnluke411/lyricbatch/releases) once uploaded. Extract the entire folder to a writable location.
+2. Run `Check.cmd` to test both models, then open `Start.cmd`.
+3. Add a music folder and select **Generate lyrics**. The default **Missing only** mode skips existing lyrics and saves `song.lrc` beside `song.mp3`.
 
-## Why Vulkan matters for AMD users
+Use **Review mode** to check timing in a separate `.review.lrc` file. The app leaves MP3s unchanged. Requires a Vulkan-capable GPU, current drivers and the Visual C++ x64 runtime.
 
-LyricBatch uses **Vulkan to run Whisper on the GPU**. That makes it a good fit for AMD Radeon owners who want local transcription without NVIDIA CUDA. The tested configuration pairs CPU vocal separation with GPU transcription. Your music stays on your machine.
+## Benchmarks
 
-## Performance on a Radeon RX 5700 XT
+Windows 10 · Ryzen 5 5600X3D · Radeon RX 5700 XT (8 GB) · 32 GB DDR4-3200 · Whisper Large v3 Turbo Q5
 
-**Windows 10** · Ryzen 5 5600X3D · Radeon RX 5700 XT (8 GB VRAM) · 32 GB DDR4-3200
+| Test | Result |
+| --- | --- |
+| 3.1.2 portable, one MP3 | 87.2 s total, including 34.7 s for Whisper and retries · 44 lines saved |
+| v1, 18 MP3s | 16 min 48 s total · 56 s per track |
 
-The original LyricBatch v1 batch test processed **18 of 18 tracks in 16 minutes 48 seconds** using CPU Demucs and Whisper Large v3 Turbo Q5 on Vulkan.
-
-| Metric | Result |
-| --- | ---: |
-| Average vocal separation time | 54.66 s/track |
-| Average Whisper transcription time | 19.21 s/track |
-| Elapsed batch time per track | 56.0 s |
-| Effective throughput | 64.3 tracks/hour |
-
-The CPU separated vocals for the next song while the GPU transcribed the previous one. That overlap explains why the elapsed time per track is lower than the sum of the two stages.
-
-In a separate single-track test on *Breathin*, CPU Demucs took 61.5 seconds and Vulkan Whisper took 13.1 seconds, for **74.6 seconds total**. Experimental v3.2 Vulkan separation produced unusable vocals on this track, so CPU separation remains the recommended setting on this PC.
-
-These figures come from earlier test summaries. The 18-track result measures throughput, not transcription accuracy or v3.2 performance. Song length, vocal clarity and retries affect processing time. No other GPUs were compared.
-
-## Project status
-
-Development preview. This repository currently documents the project and its benchmarks. Source and installers have not yet been published here.
+The earlier v1 batch overlapped processing stages. Track length and retries affect timing. The tests measure speed, not lyric accuracy.
