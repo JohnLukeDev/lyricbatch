@@ -1,0 +1,32 @@
+# Local results, audio and lyrics
+Test-results*/
+Reports/
+LyricBatch Backups/
+*.log
+*.csv
+*.mp3
+*.wav
+*.lrc
+*.raw
+settings.json
+.env
+.env.*
+# Python and local builds
+__pycache__/
+*.py[cod]
+.venv/
+.build*/
+build/
+dist/
+runtime/
+models/
+torch-cache/
+whisper-vulkan/
+whisper-src/
+LyricBatch-*/
+*.bin
+*.th
+*.exe
+*.dll
+*.zip
+*.part

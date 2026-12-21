@@ -4,7 +4,7 @@ Generate synced lyrics for English MP3s on Windows. LyricBatch isolates vocals w
 
 ## Portable Windows x64 build
 
-1. The portable ZIP will appear under [Releases](https://github.com/johnluke411/lyricbatch/releases) once uploaded. Extract the entire folder to a writable location.
+1. Download [LyricBatch 3.1.2 for Windows x64](https://github.com/johnluke411/lyricbatch/releases/download/v3.1.2/LyricBatch-3.1.2-Windows-x64.zip). Extract the entire folder to a writable location.
 2. Run `Check.cmd` to test both models, then open `Start.cmd`.
 3. Add a music folder and select **Generate lyrics**. The default **Missing only** mode skips existing lyrics and saves `song.lrc` beside `song.mp3`.
 
